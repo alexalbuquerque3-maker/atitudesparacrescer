@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATLAS – Sistema de Transformação Integral</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>ATLAS</h1>
+        <p>Sistema de Transformação Integral</p>
+      </div>
+      <button id="quickRegister" class="primary">Registrar Dia</button>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="agenda">Agenda Integrada</button>
+      <button data-tab="corpo">Corpo</button>
+      <button data-tab="mente">Mente</button>
+      <button data-tab="espirito">Espírito</button>
+      <button data-tab="metas">Metas</button>
+    </nav>
+
+    <main>
+      <section id="dashboard" class="tab-panel active">
+        <div class="card">
+          <h2 id="greeting">Bem-vindo</h2>
+          <p id="quote"></p>
+        </div>
+
+        <div class="metrics-row">
+          <article class="card ring-card">
+            <h3>Progresso Geral</h3>
+            <div class="ring" id="overallRing"><span>0%</span></div>
+          </article>
+          <article class="card ring-card">
+            <h3>Consistência Semanal</h3>
+            <div class="ring" id="consistencyRing"><span>0%</span></div>
+          </article>
+          <article class="card ring-card">
+            <h3>Fidelidade Diária</h3>
+            <div class="ring" id="fidelityRing"><span>0%</span></div>
+          </article>
+        </div>
+
+        <div class="axis-grid">
+          <article class="card axis corpo"><h3>Corpo</h3><p id="axisCorpo">0h concluídas</p></article>
+          <article class="card axis mente"><h3>Mente</h3><p id="axisMente">0h concluídas</p></article>
+          <article class="card axis espirito"><h3>Espírito</h3><p id="axisEspirito">0h concluídas</p></article>
+        </div>
+      </section>
+
+      <section id="agenda" class="tab-panel">
+        <div class="split">
+          <article class="card">
+            <h2>Nova atividade</h2>
+            <form id="agendaForm" class="form-grid">
+              <input type="date" name="date" required />
+              <input type="time" name="start" required />
+              <input type="time" name="end" required />
+              <input type="text" name="activity" placeholder="Atividade" required />
+              <select name="axis" required>
+                <option>Corpo</option><option>Mente</option><option>Espírito</option><option>Trabalho</option><option>Pessoal</option>
+              </select>
+              <select name="type"><option>Fixo</option><option>Flexível</option></select>
+              <select name="priority"><option>Alta</option><option>Média</option><option>Baixa</option></select>
+              <input type="text" name="notes" placeholder="Observações" />
+              <button class="primary" type="submit">Salvar atividade</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Resumo semanal por eixo</h2>
+            <div id="axisBars" class="axis-bars"></div>
+            <p id="balanceAlert" class="alert"></p>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>Modo diário (06:00 - 23:00)</h2>
+          <div id="timeline" class="timeline"></div>
+        </article>
+
+        <article class="card">
+          <h2>Modo semanal</h2>
+          <div id="weeklyGrid" class="weekly-grid"></div>
+        </article>
+      </section>
+
+      <section id="corpo" class="tab-panel">
+        <article class="card"><h2>Indicadores Corpo</h2><div id="corpoIndicators"></div></article>
+        <div class="split">
+          <article class="card">
+            <h3>Peso</h3>
+            <form id="pesoForm" class="form-grid mini">
+              <input type="date" name="date" required />
+              <input type="number" step="0.1" name="weight" placeholder="Peso" required />
+              <input type="number" step="0.1" name="fat" placeholder="% gordura" />
+              <input type="text" name="notes" placeholder="Observações" />
+              <button class="primary" type="submit">Registrar</button>
+            </form>
+          </article>
+          <article class="card">
+            <h3>Treinos</h3>
+            <form id="treinoForm" class="form-grid mini">
+              <select name="type"><option>Musculação</option><option>Cardio</option></select>
+              <input type="number" name="duration" placeholder="Duração (min)" required />
+              <input type="number" min="1" max="5" name="intensity" placeholder="Intensidade 1-5" required />
+              <label><input type="checkbox" name="done" /> Concluído</label>
+              <button class="primary" type="submit">Registrar</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="mente" class="tab-panel">
+        <article class="card"><h2>Indicadores Mente</h2><div id="menteIndicators"></div></article>
+        <div class="split">
+          <article class="card">
+            <h3>Plano de Estudos</h3>
+            <form id="estudoPlanoForm" class="form-grid mini">
+              <input type="text" name="area" placeholder="Área" required />
+              <input type="text" name="resource" placeholder="Livro/Curso" required />
+              <select name="status"><option>Não iniciado</option><option>Em andamento</option><option>Concluído</option></select>
+              <input type="date" name="due" required />
+              <button class="primary" type="submit">Salvar</button>
+            </form>
+          </article>
+          <article class="card">
+            <h3>Sessão de Estudo</h3>
+            <form id="sessaoForm" class="form-grid mini">
+              <input type="date" name="date" required />
+              <input type="number" name="minutes" placeholder="Tempo (min)" required />
+              <input type="text" name="topic" placeholder="Tema" required />
+              <input type="number" min="1" max="5" name="focus" placeholder="Foco 1-5" required />
+              <label><input type="checkbox" name="content" /> Produziu conteúdo?</label>
+              <button class="primary" type="submit">Registrar</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="espirito" class="tab-panel">
+        <article class="card"><h2>Indicadores Espírito</h2><div id="espiritoIndicators"></div></article>
+        <div class="split">
+          <article class="card">
+            <h3>Regra de Vida</h3>
+            <form id="regraForm" class="form-grid mini">
+              <label><input type="checkbox" name="missa" /> Missa</label>
+              <label><input type="checkbox" name="rosario" /> Rosário</label>
+              <input type="number" name="lectio" placeholder="Lectio (min)" required />
+              <input type="text" name="leitura" placeholder="Leitura espiritual" required />
+              <label><input type="checkbox" name="exame" /> Exame de consciência</label>
+              <input type="text" name="notes" placeholder="Observações" />
+              <button class="primary" type="submit">Registrar</button>
+            </form>
+          </article>
+          <article class="card">
+            <h3>Virtude do Mês</h3>
+            <form id="virtudeForm" class="form-grid mini">
+              <input type="text" name="virtue" placeholder="Virtude foco" required />
+              <input type="number" min="1" max="10" name="score" placeholder="Avaliação semanal" required />
+              <input type="number" name="falls" placeholder="Quedas" required />
+              <input type="number" name="wins" placeholder="Vitórias" required />
+              <button class="primary" type="submit">Registrar</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="metas" class="tab-panel">
+        <article class="card">
+          <h2>Sistema de Metas</h2>
+          <form id="metaForm" class="form-grid">
+            <select name="area"><option>Corpo</option><option>Mente</option><option>Espírito</option></select>
+            <input type="text" name="target" placeholder="Meta específica" required />
+            <input type="date" name="start" required />
+            <input type="date" name="end" required />
+            <input type="text" name="milestone" placeholder="Marco intermediário" />
+            <select name="status"><option>Mensal</option><option>Trimestral</option><option>Anual</option></select>
+            <button class="primary" type="submit">Criar meta</button>
+          </form>
+          <div id="metasList"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
